@@ -1086,6 +1086,7 @@ function closeHiringAnnouncement() {
 }
 
 if (hiringModal && hiringClose && hiringOpen && hiringDialog) {
+    window.setTimeout(openHiringAnnouncement, 500);
     hiringOpen.addEventListener('click', openHiringAnnouncement);
     hiringClose.addEventListener('click', closeHiringAnnouncement);
     hiringModal.addEventListener('click', event => {
