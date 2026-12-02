@@ -21,12 +21,6 @@
                 </div>
             </div>
             
-            <button class="mobile-toggle" id="mobileToggle">
-                <span></span>
-                <span></span>
-                <span></span>
-            </button>
-            
             <ul class="nav-menu" id="navMenu">
                 <li><a href="#home" class="nav-link active">Home</a></li>
                 <li><a href="#about" class="nav-link">About Us</a></li>
@@ -35,6 +29,30 @@
                 <li><a href="#locations" class="nav-link">Locations</a></li>
                 <li><a href="#contact" class="nav-link">Contact Us</a></li>
             </ul>
+
+            <div class="nav-actions">
+                <button class="hiring-nav-button" id="hiringOpen" type="button" aria-label="Open new Sales Executive job announcement" aria-haspopup="dialog" aria-controls="hiringModal" title="We're hiring">
+                    <span class="hiring-speaker-icon" aria-hidden="true">
+                        <svg viewBox="0 0 72 64" focusable="false">
+                            <path class="megaphone-body" d="M15 24h12l22-12v40L27 40H15z"></path>
+                            <path class="megaphone-rear" d="M15 24h12v16H15z"></path>
+                            <path class="megaphone-handle" d="m22 39 9 2 2 13a3 3 0 0 1-3 3h-3l-7-10z"></path>
+                            <path class="megaphone-rim" d="M48 13h4v38h-4z"></path>
+                            <path class="megaphone-sound" d="M57 23q7 9 0 18M61 17q12 12 0 30"></path>
+                        </svg>
+                    </span>
+                    <span class="hiring-nav-copy">
+                        <strong>We're hiring</strong>
+                        <small>Sales Executive</small>
+                    </span>
+                    <span class="hiring-new-badge" aria-hidden="true">NEW</span>
+                </button>
+                <button class="mobile-toggle" id="mobileToggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </div>
     </nav>
 
@@ -1056,6 +1074,91 @@
         </div>
     </section>
 
+    <!-- Hiring Announcement -->
+    <div class="hiring-modal" id="hiringModal" aria-hidden="true">
+        <div class="hiring-modal-backdrop"></div>
+        <section class="hiring-dialog" role="dialog" aria-modal="true" aria-labelledby="hiringTitle" aria-describedby="hiringIntro" tabindex="-1">
+            <button class="hiring-close" id="hiringClose" type="button" aria-label="Close hiring announcement">&times;</button>
+            <div class="hiring-banner">
+                <div class="hiring-brand-mark" aria-hidden="true">ME</div>
+                <div>
+                    <span class="hiring-eyebrow">Join our growing team</span>
+                    <h2 id="hiringTitle">We're Hiring!</h2>
+                    <p id="hiringIntro">Build connections. Help make buildings safer.</p>
+                </div>
+                <span class="hiring-spark hiring-spark-one" aria-hidden="true"></span>
+                <span class="hiring-spark hiring-spark-two" aria-hidden="true"></span>
+            </div>
+
+            <div class="hiring-content">
+                <div class="hiring-role-heading">
+                    <div>
+                        <p class="hiring-kicker">Now accepting applications</p>
+                        <h3>Sales Executive <span>— Building Safety Nets</span></h3>
+                        <p class="hiring-company-name">Building Safety Net Company</p>
+                    </div>
+                    <span class="hiring-type">Full-time · Field work</span>
+                </div>
+
+                <div class="hiring-facts" aria-label="Job details">
+                    <div class="hiring-fact">
+                        <span class="hiring-fact-icon" aria-hidden="true">₹</span>
+                        <span><strong>₹15,000–₹25,000</strong><small>per month + incentives</small></span>
+                    </div>
+                    <div class="hiring-fact">
+                        <span class="hiring-fact-icon hiring-pin" aria-hidden="true">⌖</span>
+                        <span><strong>Paud, Pune</strong><small>Pune, Maharashtra</small></span>
+                    </div>
+                    <div class="hiring-fact">
+                        <span class="hiring-fact-icon hiring-exp" aria-hidden="true">0+</span>
+                        <span><strong>0–3 years</strong><small>Freshers can apply</small></span>
+                    </div>
+                </div>
+
+                <div class="hiring-apply">
+                    <div class="hiring-contact">
+                        <span>Ready to apply?</span>
+                        <strong>Call or WhatsApp <a href="tel:+919175676196">+91 91756 76196</a></strong>
+                    </div>
+                    <a class="hiring-apply-button" href="https://wa.me/919175676196?text=Hello%2C%20I%27m%20interested%20in%20the%20Sales%20Executive%20position%20in%20Pune." target="_blank" rel="noopener noreferrer">Apply on WhatsApp <span aria-hidden="true">→</span></a>
+                </div>
+
+                <p class="hiring-description">We’re looking for an energetic sales person to promote our safety net installation services. Visit sites, meet builders, societies and customers, and help deliver safer homes and workplaces.</p>
+
+                <div class="hiring-details-grid">
+                    <div class="hiring-detail-card">
+                        <h4><span aria-hidden="true">↗</span> What you'll do</h4>
+                        <ul>
+                            <li>Visit construction sites, societies, flats and bungalows</li>
+                            <li>Explain balcony, child-safety, bird and sports nets</li>
+                            <li>Measure sites, prepare quotations and close orders</li>
+                            <li>Follow up, maintain visit reports and coordinate installations</li>
+                        </ul>
+                    </div>
+                    <div class="hiring-detail-card">
+                        <h4><span aria-hidden="true">✓</span> What you'll bring</h4>
+                        <ul>
+                            <li>10th, 12th or graduate — any education level</li>
+                            <li>Good Marathi, Hindi and English communication</li>
+                            <li>Two-wheeler and valid driving licence</li>
+                            <li>Pune local candidates preferred; punctual and hardworking</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="hiring-perks">
+                    <strong>Great things come with the role</strong>
+                    <div class="hiring-perk-list">
+                        <span>Attractive incentives</span>
+                        <span>Petrol allowance</span>
+                        <span>Training provided</span>
+                        <span>Grow to Sales Manager</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
     <!-- Footer -->
     <footer class="footer">
         <div class="container">
@@ -1092,4 +1195,3 @@
     <script src="js/main.js"></script>
 </body>
 </html>
-
