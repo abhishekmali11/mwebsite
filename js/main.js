@@ -1063,3 +1063,40 @@ document.querySelector('.modal-content').addEventListener('click', function(e) {
     e.stopPropagation();
 });
 
+// Show the hiring announcement on the homepage.
+const hiringModal = document.getElementById('hiringModal');
+const hiringClose = document.getElementById('hiringClose');
+const hiringOpen = document.getElementById('hiringOpen');
+const hiringDialog = hiringModal && hiringModal.querySelector('.hiring-dialog');
+
+function openHiringAnnouncement() {
+    if (!hiringModal || !hiringClose) return;
+    hiringModal.classList.add('active');
+    hiringModal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    hiringClose.focus();
+}
+
+function closeHiringAnnouncement() {
+    if (!hiringModal) return;
+    hiringModal.classList.remove('active');
+    hiringModal.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (hiringOpen) hiringOpen.focus();
+}
+
+if (hiringModal && hiringClose && hiringOpen && hiringDialog) {
+    hiringOpen.addEventListener('click', openHiringAnnouncement);
+    hiringClose.addEventListener('click', closeHiringAnnouncement);
+    hiringModal.addEventListener('click', event => {
+        if (event.target === hiringModal || event.target.classList.contains('hiring-modal-backdrop')) {
+            closeHiringAnnouncement();
+        }
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && hiringModal.classList.contains('active')) {
+            closeHiringAnnouncement();
+        }
+    });
+}
