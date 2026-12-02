@@ -3990,3 +3990,886 @@ body {
         padding: 12px 20px;
     }
 }
+
+/* Homepage Hiring Announcement */
+.hiring-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 11000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 22px;
+}
+
+.hiring-modal.active {
+    display: flex;
+    animation: hiringFadeIn 0.35s ease both;
+}
+
+.hiring-modal-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(8, 20, 43, 0.76);
+    backdrop-filter: blur(9px);
+}
+
+.hiring-dialog {
+    position: relative;
+    z-index: 1;
+    width: min(100%, 980px);
+    max-height: 94vh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #9bb9d5 transparent;
+    scrollbar-width: thin;
+    border: 1px solid rgba(255, 255, 255, 0.75);
+    border-radius: 26px;
+    background: #fff;
+    box-shadow: 0 32px 100px rgba(0, 0, 0, 0.42);
+    animation: hiringRiseIn 0.55s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.hiring-dialog::-webkit-scrollbar {
+    width: 5px;
+}
+
+.hiring-dialog::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.hiring-dialog::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #9bb9d5;
+}
+
+.hiring-dialog::-webkit-scrollbar-thumb:hover {
+    background: #5a85b1;
+}
+
+.hiring-dialog:focus {
+    outline: none;
+}
+
+.hiring-close {
+    position: absolute;
+    top: 17px;
+    right: 17px;
+    z-index: 3;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.55);
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.16);
+    color: #fff;
+    font-size: 1.8rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 0.25s ease, background 0.25s ease;
+}
+
+.hiring-close:hover,
+.hiring-close:focus-visible {
+    transform: rotate(90deg);
+    background: rgba(255, 255, 255, 0.3);
+}
+
+.hiring-banner {
+    position: relative;
+    display: flex;
+    min-height: 132px;
+    align-items: center;
+    gap: 22px;
+    overflow: hidden;
+    padding: 20px 76px 20px 34px;
+    background: linear-gradient(118deg, #102b57 0%, #174e91 58%, #1671a5 100%);
+    color: #fff;
+}
+
+.hiring-banner::before,
+.hiring-banner::after {
+    position: absolute;
+    content: "";
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.hiring-banner::before {
+    top: -115px;
+    right: -25px;
+    width: 320px;
+    height: 320px;
+}
+
+.hiring-banner::after {
+    top: -73px;
+    right: 18px;
+    width: 235px;
+    height: 235px;
+}
+
+.hiring-brand-mark {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    width: 64px;
+    height: 64px;
+    flex: 0 0 64px;
+    place-items: center;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    border-radius: 19px;
+    background: linear-gradient(145deg, #ffbf47, #f47b20);
+    box-shadow: 0 12px 30px rgba(7, 18, 38, 0.28);
+    color: #102b57;
+    font-size: 1.3rem;
+    font-weight: 900;
+    transform: rotate(-6deg);
+    animation: hiringMarkFloat 3.2s ease-in-out infinite;
+}
+
+.hiring-banner > div:nth-child(2) {
+    position: relative;
+    z-index: 1;
+}
+
+.hiring-eyebrow,
+.hiring-kicker {
+    display: block;
+    color: #ffd27b;
+    font-size: 0.76rem;
+    font-weight: 800;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.hiring-banner h2 {
+    margin: 3px 0 2px;
+    color: #fff;
+    font-size: clamp(2.2rem, 5vw, 3.3rem);
+    font-weight: 900;
+    letter-spacing: -0.045em;
+    line-height: 1.1;
+}
+
+.hiring-banner p {
+    margin: 0;
+    color: rgba(255, 255, 255, 0.88);
+    font-size: 1rem;
+}
+
+.hiring-spark {
+    position: absolute;
+    z-index: 1;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #ffd27b;
+    box-shadow: 0 0 20px rgba(255, 210, 123, 0.8);
+    animation: hiringSparkle 2s ease-in-out infinite alternate;
+}
+
+.hiring-spark-one {
+    top: 39px;
+    right: 142px;
+}
+
+.hiring-spark-two {
+    right: 72px;
+    bottom: 40px;
+    width: 6px;
+    height: 6px;
+    animation-delay: 0.7s;
+}
+
+.hiring-content {
+    padding: 18px 30px 16px;
+}
+
+.hiring-role-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 12px;
+}
+
+.hiring-kicker {
+    margin: 0 0 5px;
+    color: #e87919;
+    font-size: 0.68rem;
+}
+
+.hiring-role-heading h3 {
+    margin: 0;
+    color: #142b4d;
+    font-size: clamp(1.25rem, 2.7vw, 1.75rem);
+    font-weight: 850;
+    line-height: 1.25;
+}
+
+.hiring-role-heading h3 span {
+    color: #2871a8;
+}
+
+.hiring-company-name {
+    margin: 4px 0 0;
+    color: #738195;
+    font-size: 0.79rem;
+    font-weight: 650;
+}
+
+.hiring-type {
+    flex: 0 0 auto;
+    padding: 8px 13px;
+    border: 1px solid #d5e7f7;
+    border-radius: 999px;
+    background: #f0f7fd;
+    color: #225a8a;
+    font-size: 0.78rem;
+    font-weight: 750;
+}
+
+.hiring-facts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 11px;
+}
+
+.hiring-fact {
+    display: flex;
+    min-height: 56px;
+    align-items: center;
+    gap: 9px;
+    padding: 8px 11px;
+    border: 1px solid #e6edf5;
+    border-radius: 14px;
+    background: linear-gradient(135deg, #fbfdff, #f3f8fc);
+}
+
+.hiring-fact-icon {
+    display: grid;
+    width: 32px;
+    height: 32px;
+    flex: 0 0 32px;
+    place-items: center;
+    border-radius: 12px;
+    background: #fff0dc;
+    color: #dc7018;
+    font-size: 1.15rem;
+    font-weight: 900;
+}
+
+.hiring-pin {
+    background: #e2f2ff;
+    color: #2871a8;
+}
+
+.hiring-exp {
+    background: #e8f7ed;
+    color: #27864e;
+    font-size: 0.8rem;
+}
+
+.hiring-fact strong,
+.hiring-fact small {
+    display: block;
+}
+
+.hiring-fact strong {
+    color: #172f50;
+    font-size: 0.9rem;
+    line-height: 1.3;
+}
+
+.hiring-fact small {
+    margin-top: 2px;
+    color: #69788b;
+    font-size: 0.73rem;
+}
+
+.hiring-description {
+    margin: 0 0 11px;
+    color: #536275;
+    font-size: 0.84rem;
+    line-height: 1.5;
+}
+
+.hiring-details-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.hiring-detail-card {
+    padding: 11px 14px;
+    border: 1px solid #e8edf3;
+    border-radius: 15px;
+    background: #fff;
+}
+
+.hiring-detail-card h4 {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 6px;
+    color: #18395f;
+    font-size: 0.93rem;
+    font-weight: 800;
+}
+
+.hiring-detail-card h4 span {
+    display: grid;
+    width: 23px;
+    height: 23px;
+    place-items: center;
+    border-radius: 8px;
+    background: #fff0dc;
+    color: #df741c;
+    font-size: 0.9rem;
+}
+
+.hiring-detail-card ul {
+    display: grid;
+    gap: 4px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.hiring-detail-card li {
+    position: relative;
+    padding-left: 15px;
+    color: #5b6878;
+    font-size: 0.75rem;
+    line-height: 1.32;
+}
+
+.hiring-detail-card li::before {
+    position: absolute;
+    top: 0.53em;
+    left: 0;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #f29a32;
+    content: "";
+}
+
+.hiring-perks {
+    margin-top: 10px;
+    padding: 9px 13px;
+    border-radius: 13px;
+    background: linear-gradient(100deg, #fff7e9, #fffaf2);
+}
+
+.hiring-perks > strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #7d4a15;
+    font-size: 0.82rem;
+}
+
+.hiring-perk-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.hiring-perk-list span {
+    padding: 4px 8px;
+    border: 1px solid #f4d8ac;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.75);
+    color: #755326;
+    font-size: 0.71rem;
+    font-weight: 700;
+}
+
+.hiring-apply {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin: 0 0 11px;
+    padding: 10px 14px;
+    border-radius: 15px;
+    background: #102b4f;
+    color: #fff;
+}
+
+.hiring-contact span,
+.hiring-contact strong {
+    display: block;
+}
+
+.hiring-contact span {
+    margin-bottom: 2px;
+    color: #b8d5f3;
+    font-size: 0.75rem;
+}
+
+.hiring-contact strong {
+    font-size: 0.94rem;
+}
+
+.hiring-contact a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.hiring-contact a:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.hiring-apply-button {
+    display: inline-flex;
+    min-height: 40px;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 0 15px;
+    border-radius: 999px;
+    background: linear-gradient(115deg, #ffb638, #f47c20);
+    box-shadow: 0 7px 18px rgba(244, 124, 32, 0.28);
+    color: #162b46;
+    font-size: 0.79rem;
+    font-weight: 850;
+    text-decoration: none;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hiring-apply-button:hover,
+.hiring-apply-button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(244, 124, 32, 0.4);
+}
+
+.hiring-apply-button span {
+    font-size: 1.15rem;
+}
+
+@keyframes hiringFadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes hiringRiseIn {
+    from { opacity: 0; transform: translateY(28px) scale(0.97); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes hiringMarkFloat {
+    0%, 100% { transform: rotate(-6deg) translateY(0); }
+    50% { transform: rotate(-2deg) translateY(-5px); }
+}
+
+@keyframes hiringSparkle {
+    from { opacity: 0.45; transform: scale(0.7); }
+    to { opacity: 1; transform: scale(1.3); }
+}
+
+@media (max-width: 640px) {
+    .hiring-modal {
+        padding: 14px;
+    }
+
+    .hiring-dialog {
+        width: min(88vw, 420px);
+        max-height: 70vh;
+        border-radius: 22px;
+    }
+
+    .hiring-banner {
+        min-height: 100px;
+        gap: 10px;
+        padding: 14px 46px 14px 15px;
+    }
+
+    .hiring-brand-mark {
+        width: 44px;
+        height: 44px;
+        flex-basis: 44px;
+        border-radius: 14px;
+        font-size: 0.9rem;
+    }
+
+    .hiring-banner h2 {
+        font-size: 1.85rem;
+    }
+
+    .hiring-eyebrow {
+        font-size: 0.61rem;
+        letter-spacing: 0.1em;
+    }
+
+    .hiring-banner p {
+        max-width: 220px;
+        font-size: 0.72rem;
+        line-height: 1.35;
+    }
+
+    .hiring-close {
+        top: 9px;
+        right: 9px;
+        width: 32px;
+        height: 32px;
+        font-size: 1.45rem;
+    }
+
+    .hiring-content {
+        padding: 13px 13px 12px;
+    }
+
+    .hiring-role-heading {
+        display: block;
+        margin-bottom: 8px;
+    }
+
+    .hiring-role-heading h3 {
+        font-size: 1.12rem;
+    }
+
+    .hiring-kicker {
+        font-size: 0.59rem;
+    }
+
+    .hiring-type {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 5px 9px;
+        font-size: 0.68rem;
+    }
+
+    .hiring-facts {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6px;
+    }
+
+    .hiring-fact {
+        min-height: 45px;
+        gap: 6px;
+        padding: 5px 7px;
+    }
+
+    .hiring-fact:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .hiring-fact-icon {
+        width: 27px;
+        height: 27px;
+        flex-basis: 27px;
+        border-radius: 9px;
+        font-size: 0.95rem;
+    }
+
+    .hiring-fact strong {
+        font-size: 0.76rem;
+    }
+
+    .hiring-fact small {
+        font-size: 0.63rem;
+    }
+
+    .hiring-apply {
+        margin-bottom: 8px;
+        padding: 8px 10px;
+    }
+
+    .hiring-contact span {
+        font-size: 0.67rem;
+    }
+
+    .hiring-contact strong {
+        font-size: 0.79rem;
+    }
+
+    .hiring-apply-button {
+        min-height: 35px;
+        padding: 0 12px;
+        font-size: 0.73rem;
+    }
+
+    .hiring-details-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hiring-description {
+        font-size: 0.77rem;
+        line-height: 1.4;
+    }
+
+    .hiring-apply {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+    .hiring-apply-button {
+        width: 100%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hiring-modal.active,
+    .hiring-dialog,
+    .hiring-brand-mark,
+    .hiring-spark {
+        animation: none;
+    }
+
+    .hiring-apply-button,
+    .hiring-close {
+        transition: none;
+    }
+}
+
+/* Hiring announcement shortcut in the navbar */
+.nav-actions {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    gap: 12px;
+}
+
+.hiring-nav-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 7px 14px 7px 8px;
+    border: 1px solid #dce8f4;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #ffffff, #f3f8ff);
+    box-shadow: 0 5px 0 #dce7f3, 0 8px 18px rgba(27, 63, 107, 0.13);
+    color: #17385f;
+    cursor: pointer;
+    text-align: left;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.hiring-nav-button:hover,
+.hiring-nav-button:focus-visible {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 0 #dce7f3, 0 12px 22px rgba(27, 63, 107, 0.18);
+}
+
+.hiring-nav-button:active {
+    transform: translateY(2px);
+    box-shadow: 0 2px 0 #dce7f3, 0 4px 10px rgba(27, 63, 107, 0.12);
+}
+
+.hiring-speaker-icon {
+    position: relative;
+    display: grid;
+    width: 42px;
+    height: 42px;
+    flex: 0 0 42px;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    border-radius: 50%;
+    background: linear-gradient(145deg, #ffd25a, #ffaf1f);
+    box-shadow: inset 0 2px 2px rgba(255, 255, 255, 0.7), 0 4px 0 #ce8412, 0 6px 10px rgba(181, 117, 22, 0.24);
+    color: #17385f;
+    animation: hiringSpeakerFloat 2.8s ease-in-out infinite;
+}
+
+.hiring-speaker-icon::after {
+    position: absolute;
+    inset: -4px;
+    border: 1px solid rgba(244, 124, 32, 0.35);
+    border-radius: 50%;
+    content: "";
+    animation: hiringSpeakerPulse 2.2s ease-out infinite;
+}
+
+.hiring-speaker-icon svg {
+    width: 38px;
+    height: 34px;
+    overflow: visible;
+}
+
+.megaphone-body {
+    fill: #fff;
+    stroke: #df3838;
+    stroke-linejoin: round;
+    stroke-width: 2;
+}
+
+.megaphone-rear,
+.megaphone-handle,
+.megaphone-rim {
+    fill: #e83d3d;
+}
+
+.megaphone-handle {
+    stroke: #c92f35;
+    stroke-linejoin: round;
+    stroke-width: 1.5;
+}
+
+.megaphone-sound {
+    fill: none;
+    stroke: #e83d3d;
+    stroke-linecap: round;
+    stroke-width: 3;
+}
+
+.hiring-nav-copy strong,
+.hiring-nav-copy small {
+    display: block;
+    white-space: nowrap;
+}
+
+.hiring-nav-copy strong {
+    font-size: 0.83rem;
+    font-weight: 850;
+    line-height: 1.2;
+}
+
+.hiring-nav-copy small {
+    margin-top: 2px;
+    color: #718198;
+    font-size: 0.66rem;
+    font-weight: 650;
+}
+
+.hiring-new-badge {
+    position: absolute;
+    top: -8px;
+    right: -7px;
+    padding: 3px 6px;
+    border: 2px solid #fff;
+    border-radius: 999px;
+    background: #e85348;
+    box-shadow: 0 2px 5px rgba(100, 30, 30, 0.2);
+    color: #fff;
+    font-size: 0.48rem;
+    font-weight: 900;
+    letter-spacing: 0.05em;
+    line-height: 1;
+}
+
+@keyframes hiringSpeakerFloat {
+    0%, 100% { transform: translateY(0) rotate(0); }
+    50% { transform: translateY(-2px) rotate(-3deg); }
+}
+
+@keyframes hiringSpeakerPulse {
+    0% { opacity: 0.65; transform: scale(0.9); }
+    100% { opacity: 0; transform: scale(1.25); }
+}
+
+@media (max-width: 968px) {
+    .nav-actions {
+        gap: 9px;
+    }
+
+    .hiring-nav-button {
+        width: 44px;
+        height: 44px;
+        justify-content: center;
+        padding: 3px;
+        border-radius: 14px;
+    }
+
+    .hiring-speaker-icon {
+        width: 36px;
+        height: 36px;
+        flex-basis: 36px;
+    }
+
+    .hiring-speaker-icon svg {
+        width: 33px;
+        height: 30px;
+    }
+
+    .hiring-speaker-icon::after {
+        border-radius: 50%;
+    }
+
+    .hiring-nav-copy {
+        display: none;
+    }
+
+    .mobile-toggle {
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        padding: 9px;
+    }
+
+    .mobile-toggle span {
+        width: 24px;
+    }
+}
+
+@media (max-width: 640px) {
+    .nav-container {
+        padding-right: 14px;
+        padding-left: 14px;
+    }
+
+    .nav-actions {
+        gap: 7px;
+    }
+
+    .logo {
+        gap: 8px;
+        min-width: 0;
+    }
+
+    .logo-image {
+        width: 44px;
+        height: 44px;
+        flex: 0 0 44px;
+    }
+
+    .logo h1 {
+        font-size: 1.05rem;
+    }
+
+    .logo .tagline {
+        font-size: 0.52rem;
+        letter-spacing: 0.6px;
+        white-space: nowrap;
+    }
+
+    .hiring-nav-button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .hiring-speaker-icon {
+        width: 33px;
+        height: 33px;
+        flex-basis: 33px;
+    }
+
+    .hiring-speaker-icon svg {
+        width: 31px;
+        height: 28px;
+    }
+
+    .mobile-toggle {
+        width: 40px;
+        height: 40px;
+    }
+
+    .mobile-toggle span {
+        width: 22px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hiring-speaker-icon,
+    .hiring-speaker-icon::after {
+        animation: none;
+    }
+}
